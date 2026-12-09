@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Souk - Global Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;min-height:100vh}
+.header{background:rgba(0,0,0,.45);backdrop-filter:blur(10px);padding:18px 12px;text-align:center;position:sticky;top:0;z-index:20}
+.logo{font-size:32px;font-weight:900;background:linear-gradient(45deg,#FFD700,#ff6b00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 5px}
+.nav button{white-space:nowrap;padding:11px 16px;border:none;border-radius:25px;background:#fff;color:#111;font-weight:bold;cursor:pointer}
+.nav button.active{background:#FFD700}
+select,input,textarea{width:100%;padding:13px;margin-top:8px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#FFD700,#ff9a00);font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
+.btn2{background:#111;color:#fff}
+.card3d{background:#fff;color:#111;margin:14px;padding:16px;border-radius:22px;box-shadow:0 15px 30px rgba(0,0,0,.4)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.cat{background:#fff;color:#111;padding:18px 8px;border-radius:18px;text-align:center;font-weight:bold;cursor:pointer}
+.cat span{font-size:30px;display:block}
+.page{display:none;padding-bottom:40px}
+.page.active{display:block}
+img{width:100%;border-radius:14px;height:170px;object-fit:cover}
+.flex{display:flex;gap:8px}
+.badge{background:#FFD700;color:#111;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.price{border:3px solid #FFD700}
+.center{text-align:center;padding:12px}
+.footer{text-align:center;padding:20px;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">🌍 Global Souk</div>
+<div id="slogan">أي شيء، في أي مكان، لأي شخص</div>
+<select id="lang" onchange="changeLang()" style="max-width:260px">
+<option value="ar">🌐 العربية - Arabic - العالمية</option>
+<option value="fr">🌐 Français</option>
+<option value="en">🌐 English</option>
+<option value="es">🌐 Español</option>
+<option value="de">🌐 Deutsch</option>
+<option value="tr">🌐 Türkçe</option>
+<option value="zh">🌐 中文</option>
+<option value="ja">🌐 日本語</option>
+</select>
+<div class="nav">
+<button class="active" onclick="showPage('home',this)" id="n_home">🏠 الرئيسية</button>
+<button onclick="showPage('cars',this)" id="n_cars">🚗 سيارات</button>
+<button onclick="showPage('homes',this)" id="n_homes">🏠 عقارات</button>
+<button onclick="showPage('jobs',this)" id="n_jobs">💼 تشغيل</button>
+<button onclick="showPage('hotels',this)" id="n_hotels">🏨 فنادق</button>
+<button onclick="showPage('rests',this)" id="n_rests">🍽️ مطاعم</button>
+<button onclick="showPage('delivery',this)" id="n_delivery">🚚 توصيل</button>
+<button onclick="showPage('tour',this)" id="n_tour">🏖️ سياحة</button>
+<button onclick="showPage('plans',this)" id="n_plans">💳 الباقات</button>
+<button onclick="showPage('add',this)" id="n_add">➕ أضف إعلان</button>
+</div>
+</div>
+
+<div id="home" class="page active">
+<div style="padding:14px">
+<div class="flex">
+<select id="country" onchange="updateCities()">
+<option>🌍 جميع الدول - All Countries</option>
+<option>France - فرنسا</option><option>Spain - إسبانيا</option><option>United Arab Emirates - الإمارات</option><option>United States - أمريكا</option><option>Turkey - تركيا</option><option>Germany - ألمانيا</option><option>United Kingdom - بريطانيا</option><option>Canada - كندا</option><option>Italy - إيطاليا</option><option>Saudi Arabia - السعودية</option><option>Egypt - مصر</option><option>Morocco - المغرب</option>
+</select>
+<select id="city"><option>🌍 جميع المدن - All Cities</option><option>Paris</option><option>Dubai</option><option>Madrid</option><option>New York</option><option>Istanbul</option></select>
+</div>
+<input id="searchInput" placeholder="🔍 شنو كتقلب؟ Search anything...">
+<button class="btn" onclick="doSearch()" id="btn_search">بحث 🔍</button>
+<div id="searchResult" style="margin-top:10px;font-weight:bold;text-align:center"></div>
+</div>
+<div class="grid">
+<div class="cat" onclick="showPage('jobs',null)"><span>💼</span><span id="c_jobs">التشغيل</span><br><small>JOBS</small></div>
+<div class="cat" onclick="showPage('plans',null)"><span>🏢</span><span id="c_comp">الشركات</span><br><small>$100 / Year</small></div>
+<div class="cat" onclick="showPage('hotels',null)"><span>🏨</span><span id="c_hotel">الفنادق</span><br><small>$100 / Year</small></div>
+<div class="cat" onclick="showPage('rests',null)"><span>🍽️</span><span id="c_rest">المطاعم</span><br><small>$100 / Year</small></div>
+<div class="cat" onclick="showPage('cars',null)"><span>🚗</span><span id="c_car">السيارات</span><br><small>CARS</small></div>
+<div class="cat" onclick="showPage('homes',null)"><span>🏠</span><span id="c_home">العقارات</span><br><small>HOMES</small></div>
+<div class="cat" onclick="showPage('delivery',null)"><span>🚚</span><span id="c_del">التوصيل</span><br><small>$20 - $100</small></div>
+<div class="cat" onclick="showPage('tour',null)"><span>🏖️</span><span id="c_tour">السياحة</span><br><small>$100 / Year</small></div>
+</div>
+<div class="card3d"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"><h3>Dacia Duster 2022 - <span style="color:#e67e00">$15,500</span></h3><p>⛽ Diesel | 🛣️ 45,000 km | ⚙️ Automatic | 📍 Global</p><button class="btn" onclick="openWhatsApp('Dacia Duster')">💬 واتساب / WhatsApp</button><button class="btn btn2" onclick="showPage('cars',null)">عرض التفاصيل →</button></div>
+<div class="card3d"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"><h3>Villa Palmeraie - <span style="color:#e67e00">$1,250,000</span></h3><p>📐 450 m² | 🛏️ 5 | 🛁 4 | 🏊 Pool</p><button class="btn" onclick="openWhatsApp('Villa')">💬 واتساب / WhatsApp</button><button class="btn btn2" onclick="showPage('homes',null)">عرض التفاصيل →</button></div>
+</div>
+
+<div id="cars" class="page"><div class="center"><h2>🚗 السيارات - Cars</h2></div><div class="card3d"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"><h3>Dacia Duster 2022</h3><p>Diesel - 45,000 km - Automatic</p><h2>$15,500</h2><button class="btn" onclick="openWhatsApp('Dacia Duster')">اشتري الآن - Buy Now 💬</button></div><div class="card3d"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"><h3>BMW M4 2021</h3><p>Essence - 30,000 km - Automatic</p><h2>$42,000</h2><button class="btn" onclick="openWhatsApp('BMW M4')">اشتري الآن - Buy Now 💬</button></div></div>
+
+<div id="homes" class="page"><div class="center"><h2>🏠 العقارات - Homes</h2></div><div class="card3d"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"><h3>Villa Palmeraie</h3><p>450m² - 5 غرف - 4 حمامات - مسبح</p><h2>$1,250,000</h2><button class="btn" onclick="openWhatsApp('Villa')">احجز زيارة 💬</button></div><div class="card3d"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"><h3>Apartment Dubai Marina</h3><p>120m² - 2 غرف - إطلالة بحر</p><h2>$380,000</h2><button class="btn" onclick="openWhatsApp('Apartment Dubai')">احجز زيارة 💬</button></div></div>
+
+<div id="jobs" class="page"><div class="center"><h2>💼 التشغيل - Jobs</h2></div><div class="card3d"><h3>💼 سائق توصيل - Delivery Driver</h3><p>الراتب: $800 / شهر - Global</p><button class="btn" onclick="openWhatsApp('Job Driver')">تقدم الآن - Apply</button></div><div class="card3d"><h3>💼 طباخ - Chef</h3><p>الراتب: $1,500 / شهر + سكن</p><button class="btn" onclick="openWhatsApp('Job Chef')">تقدم الآن - Apply</button></div><div class="card3d"><h3>💼 مبرمج عن بعد - Remote Developer</h3><p>الراتب: $2,500 / شهر</p><button class="btn" onclick="openWhatsApp('Job Dev')">تقدم الآن - Apply</button></div></div>
+
+<div id="hotels" class="page"><div class="center"><h2>🏨 الفنادق - Hotels</h2></div><div class="card3d"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"><h3>Hotel Luxury 5 Stars</h3><p>⭐⭐⭐⭐⭐ - Pool - Spa</p><h2>$120 / Night</h2><button class="btn" onclick="openWhatsApp('Hotel Luxury')">احجز الآن - Book</button></div></div>
+
+<div id="rests" class="page"><div class="center"><h2>🍽️ المطاعم - Restaurants</h2></div><div class="card3d"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800"><h3>Restaurant Global - International</h3><p>🍕 🍔 🍣 - جميع الأطباق العالمية</p><h2>$15 - $50 / Person</h2><button class="btn" onclick="openWhatsApp('Restaurant')">احجز طاولة - Reserve</button></div></div>
+
+<div id="delivery" class="page"><div class="center"><h2>🚚 التوصيل - Delivery</h2></div><div class="card3d"><h3>🚚 توصيل سريع - Fast Delivery</h3><p>داخل المدينة - 30 دقيقة - $5</p><button class="btn" onclick="openWhatsApp('Delivery')">اطلب الآن - Order</button></div><div class="card3d"><h3>🚚 توصيل دولي - International</h3><p>بين الدول - $20 - $100</p><button class="btn" onclick="openWhatsApp('Delivery International')">اطلب الآن - Order</button></div></div>
+
+<div id="tour" class="page"><div class="center"><h2>🏖️ السياحة - Tourism</h2></div><div class="card3d"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800"><h3>رحلة شاطئ - Beach Trip</h3><p>🏖️ - يوم كامل</p><h2>$99 / Person</h2><button class="btn" onclick="openWhatsApp('Beach Trip')">احجز الآن - Book</button></div></div>
+
+<div id="plans" class="page"><div class="center"><h2 id="plans_title">💳 باقات الاشتراك - بالدولار الأمريكي $ USD</h2><p>Visa / Mastercard - في جميع دول العالم 🌍</p></div><div class="card3d"><h3>🆓 مجاني - FREE</h3><p>✔ 5 منتجات في الشهر<br>✔ صور عادية</p><h2>$0</h2><button class="btn" onclick="payPlan('FREE - $0')">ابدأ مجانا - Start Free</button></div><div class="card3d price"><span class="badge">الأكثر طلبا ⭐</span><h3>🏢 شركة - COMPANY</h3><p>✔ إعلانات غير محدودة<br>✔ شركات - فنادق - مطاعم - كراء<br>✔ ظهور في الأول</p><h2>$100 / سنة / Year</h2><button class="btn" onclick="payPlan('COMPANY - $100 / Year')">ادفع الآن $100 - Pay Now 💳</button></div><div class="card3d price"><h3>🚚 توصيل - DELIVERY</h3><p>✔ توصيل داخل المدينة<br>✔ تتبع مباشر</p><h2>$20 - $100 / شهر</h2><button class="btn" onclick="payPlan('DELIVERY')">ادفع الآن - Pay Now 💳</button></div><div class="card3d price"><h3>👑 VIP - مميز</h3><p>✔ كلشي غير محدود<br>✔ إعلان في الرئيسية<br>✔ دعم 24/7</p><h2>$250 / سنة / Year</h2><button class="btn btn2" onclick="payPlan('VIP - $250 / Year')">ادفع الآن $250 - Pay Now 💳</button></div><div id="payMsg" class="center" style="font-weight:bold"></div></div>
+
+<div id="add" class="page"><div class="card3d"><h3>➕ أضف إعلانك مجانا</h3><input id="adTitle" placeholder="عنوان الإعلان - Title"><select id="adCat"><option>🚗 سيارة - Car</option><option>🏠 منزل - Home</option><option>💼 تشغيل - Job</option><option>🏢 شركة - Company</option></select><input id="adPrice" type="number" placeholder="الثمن بالدولار $ - Price in USD"><input id="adPhone" placeholder="واتساب - WhatsApp"><button class="btn" onclick="publishAd()">نشر الإعلان - Publish ✅</button><div id="adResult"></div></div></div>
+
+<div class="footer">🌍 Global Souk - Anything, Anywhere, For Anyone<br>الدفع بالدولار الأمريكي $ USD - Worldwide</div>
+
+<script>
+const T={
+ar:{slogan:"أي شيء، في أي مكان، لأي شخص",home:"🏠 الرئيسية",cars:"🚗 سيارات",homes:"🏠 عقارات",jobs:"💼 تشغيل",hotels:"🏨 فنادق",rests:"🍽️ مطاعم",delivery:"🚚 توصيل",tour:"🏖️ سياحة",plans:"💳 الباقات",add:"➕ أضف إعلان",search:"بحث 🔍",plans_title:"💳 باقات الاشتراك - بالدولار الأمريكي $ USD",c_jobs:"التشغيل",c_comp:"الشركات",c_hotel:"الفنادق",c_rest:"المطاعم",c_car:"السيارات",c_home:"العقارات",c_del:"التوصيل",c_tour:"السياحة"},
+fr:{slogan:"Tout, Partout, Pour Tous",home:"🏠 Accueil",cars:"🚗 Voitures",homes:"🏠 Immobilier",jobs:"💼 Emplois",hotels:"🏨 Hôtels",rests:"🍽️ Restaurants",delivery:"🚚 Livraison",tour:"🏖️ Tourisme",plans:"💳 Abonnements",add:"➕ Publier",search:"Rechercher 🔍",plans_title:"💳 Abonnements - en Dollar Américain $ USD",c_jobs:"Emplois",c_comp:"Entreprises",c_hotel:"Hôtels",c_rest:"Restaurants",c_car:"Voitures",c_home:"Immobilier",c_del:"Livraison",c_tour:"Tourisme"},
+en:{slogan:"Anything, Anywhere, For Anyone",home:"🏠 Home",cars:"🚗 Cars",homes:"🏠 Homes",jobs:"💼 Jobs",hotels:"🏨 Hotels",rests:"🍽️ Restaurants",delivery:"🚚 Delivery",tour:"🏖️ Tourism",plans:"💳 Plans",add:"➕ Add Ad",search:"Search 🔍",plans_title:"💳 Plans - in US Dollar $ USD",c_jobs:"Jobs",c_comp:"Companies",c_hotel:"Hotels",c_rest:"Restaurants",c_car:"Cars",c_home:"Homes",c_del:"Delivery",c_tour:"Tourism"},
+es:{slogan:"Todo, En Todas Partes, Para Todos",home:"🏠 Inicio",cars:"🚗 Coches",homes:"🏠 Casas",jobs:"💼 Trabajos",hotels:"🏨 Hoteles",rests:"🍽️ Restaurantes",delivery:"🚚 Entrega",tour:"🏖️ Turismo",plans:"💳 Planes",add:"➕ Publicar",search:"Buscar 🔍",plans_title:"💳 Planes - en Dólar Americano $ USD",c_jobs:"Trabajos",c_comp:"Empresas",c_hotel:"Hoteles",c_rest:"Restaurantes",c_car:"Coches",c_home:"Casas",c_del:"Entrega",c_tour:"Turismo"},
+de:{slogan:"Alles, Überall, Für Alle",home:"🏠 Start",cars:"🚗 Autos",homes:"🏠 Häuser",jobs:"💼 Jobs",hotels:"🏨 Hotels",rests:"🍽️ Restaurants",delivery:"🚚 Lieferung",tour:"🏖️ Tourismus",plans:"💳 Pakete",add:"➕ Annonce",search:"Suchen 🔍",plans_title:"💳 Pakete - in US-Dollar $ USD",c_jobs:"Jobs",c_comp:"Firmen",c_hotel:"Hotels",c_rest:"Restaurants",c_car:"Autos",c_home:"Häuser",c_del:"Lieferung",c_tour:"Tourismus"},
+tr:{slogan:"Her Şey, Her Yerde, Herkes İçin",home:"🏠 Ana Sayfa",cars:"🚗 Arabalar",homes:"🏠 Evler",jobs:"💼 İşler",hotels:"🏨 Oteller",rests:"🍽️ Restoranlar",delivery:"🚚 Teslimat",tour:"🏖️ Turizm",plans:"💳 Paketler",add:"➕ İlan Ver",search:"Ara 🔍",plans_title:"💳 Paketler - Amerikan Doları $ USD",c_jobs:"İşler",c_comp:"Şirketler",c_hotel:"Oteller",c_rest:"Restoranlar",c_car:"Arabalar",c_home:"Evler",c_del:"Teslimat",c_tour:"Turizm"},
+zh:{slogan:"任何东西，任何地方，给任何人",home:"🏠 首页",cars:"🚗 汽车",homes:"🏠 房产",jobs:"💼 工作",hotels:"🏨 酒店",rests:"🍽️ 餐厅",delivery:"🚚 配送",tour:"🏖️ 旅游",plans:"💳 套餐",add:"➕ 发布",search:"搜索 🔍",plans_title:"💳 套餐 - 美元 $ USD",c_jobs:"工作",c_comp:"公司",c_hotel:"酒店",c_rest:"餐厅",c_car:"汽车",c_home:"房产",c_del:"配送",c_tour:"旅游"},
+ja:{slogan:"何でも、どこでも、誰にでも",home:"🏠 ホーム",cars:"🚗 車",homes:"🏠 不動産",jobs:"💼 仕事",hotels:"🏨 ホテル",rests:"🍽️ レストラン",delivery:"🚚 配達",tour:"🏖️ 観光",plans:"💳 プラン",add:"➕ 投稿",search:"検索 🔍",plans_title:"💳 プラン - 米ドル $ USD",c_jobs:"仕事",c_comp:"会社",c_hotel:"ホテル",c_rest:"レストラン",c_car:"車",c_home:"不動産",c_del:"配達",c_tour:"観光"}
+};
+function changeLang(){let l=document.getElementById('lang').value;let d=T[l];document.getElementById('slogan').innerText=d.slogan;document.getElementById('n_home').innerText=d.home;document.getElementById('n_cars').innerText=d.cars;document.getElementById('n_homes').innerText=d.homes;document.getElementById('n_jobs').innerText=d.jobs;document.getElementById('n_hotels').innerText=d.hotels;document.getElementById('n_rests').innerText=d.rests;document.getElementById('n_delivery').innerText=d.delivery;document.getElementById('n_tour').innerText=d.tour;document.getElementById('n_plans').innerText=d.plans;document.getElementById('n_add').innerText=d.add;document.getElementById('btn_search').innerText=d.search;document.getElementById('plans_title').innerText=d.plans_title;document.getElementById('c_jobs').innerText=d.c_jobs;document.getElementById('c_comp').innerText=d.c_comp;document.getElementById('c_hotel').innerText=d.c_hotel;document.getElementById('c_rest').innerText=d.c_rest;document.getElementById('c_car').innerText=d.c_car;document.getElementById('c_home').innerText=d.c_home;document.getElementById('c_del').innerText=d.c_del;document.getElementById('c_tour').innerText=d.c_tour;document.documentElement.dir=(l=='ar')?'rtl':'ltr';}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
+function doSearch(){let v=document.getElementById('searchInput').value||"";let c=document.getElementById('city').value;let co=document.getElementById('country').value;document.getElementById('searchResult').innerText="✅ نتائج البحث في "+co+" / "+c+" لـ: "+v+" - وجدنا 12 نتيجة!";}
+function updateCities(){let co=document.getElementById('country').value;let city=document.getElementById('city');if(co.includes('France'))city.innerHTML="<option>Paris</option><option>Lyon</option><option>Marseille</option>";else if(co.includes('Spain'))city.innerHTML="<option>Madrid</option><option>Barcelona</option>";else if(co.includes('Emirates'))city.innerHTML="<option>Dubai</option><option>Abu Dhabi</option>";else if(co.includes('United States'))city.innerHTML="<option>New York</option><option>Los Angeles</option><option>Miami</option>";else if(co.includes('Turkey'))city.innerHTML="<option>Istanbul</option><option>Ankara</option>";else if(co.includes('Germany'))city.innerHTML="<option>Berlin</option><option>Munich</option>";else city.innerHTML="<option>🌍 جميع المدن - All Cities</option><option>Paris</option><option>Dubai</option><option>Madrid</option><option>New York</option>";}
+function openWhatsApp(p){window.open("https://wa.me/10000000000?text="+encodeURIComponent("Hello Global Souk, I want: "+p),"_blank");}
+function payPlan(plan){document.getElementById('payMsg').innerHTML="✅ تم اختيار: "+plan+"<br>💳 الدفع بالدولار الأمريكي $ USD - Visa / Mastercard - Worldwide 🌍<br>🔒 Secure Payment<br><br><button onclick=\"alert('هنا غادي نربطو Stripe / PayPal')\" style='padding:12px 22px;border:none;border-radius:10px;background:#111;color:#fff;font-weight:bold'>إتمام الدفع - Checkout →</button>";showPage('plans',null);}
+function publishAd(){let t=document.getElementById('adTitle').value;let p=document.getElementById('adPrice').value;if(!t||!p){alert("عمر العنوان و الثمن");return;}document.getElementById('adResult').innerHTML="<div style='background:#e8ffe8;padding:12px;border-radius:10px;margin-top:10px'>✅ تم نشر إعلانك: <b>"+t+"</b> - $"+p+" USD</div>";}
+</script>
+</body>
+</html>
